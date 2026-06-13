@@ -14,3 +14,7 @@
     width: 15px;
     height: 15px;
 }
+
+.hovered {
+    background-color: black;
+}

@@ -8,7 +8,6 @@ function generate_grid(container, dimensions) {
         square.classList.add("square");
         container.appendChild(square);
     }
-
     
 }
 
@@ -22,8 +21,26 @@ function setGridWidth(dimensions) {
 }
 
 const container = document.querySelector(".container");
-const dimensions = prompt("New grid dimensions: ");
+const resetBtn = document.querySelector("button");
 
-setGridWidth(dimensions);
-// passing the container into this function makes it more reusable
-generate_grid(container, dimensions);
+// delegate events to every square through the container
+// this will persist through different grids because it's applied to the container
+container.addEventListener("mouseover", (event) => {
+        if (event.target.classList.contains("square")) {
+            event.target.classList.add("hovered");
+        }
+});
+
+resetBtn.addEventListener("click", () => {
+    // remove previous grid
+    container.textContent = '';
+
+    const dimensions = Number(prompt("New grid dimensions: "));
+
+    setGridWidth(dimensions);
+    generate_grid(container, dimensions);
+});
+
+// initial grid
+generate_grid(container, 16);
+
