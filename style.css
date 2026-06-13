@@ -1,0 +1,16 @@
+:root {
+    --selected-width: 250px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: var(--selected-width);
+}
+
+.square {
+    border: 1px solid black;
+    box-sizing: border-box;
+    width: 15px;
+    height: 15px;
+}
