@@ -37,6 +37,10 @@ resetBtn.addEventListener("click", () => {
 
     const dimensions = Number(prompt("New grid dimensions: "));
 
+    if (!dimensions || dimensions < 1 || dimensions > 100) {
+        return;
+    }
+
     setGridWidth(dimensions);
     generate_grid(container, dimensions);
 });
